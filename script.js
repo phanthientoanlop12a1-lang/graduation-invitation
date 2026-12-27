@@ -2,7 +2,7 @@
 // 1) ĐỔI TÊN KHÁCH MỜI TẠI ĐÂY
 // Ví dụ: const guestName = "Minh Anh";
 // ============================================
-const guestName = "[Lâm Khang]";
+const guestName = "[]";
 
 // Nếu muốn một link chung có thể tự điền tên qua URL:
 // ten-website.netlify.app/?to=Minh%20Anh
