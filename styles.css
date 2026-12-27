@@ -507,3 +507,6 @@ button{font-family:inherit}
     animation-duration: .01ms !important;
   }
 }
+const guestName = new URLSearchParams(window.location.search).get("to") || "Bạn";
+
+document.title = `${guestName} – Thư mời lễ tốt nghiệp`;
