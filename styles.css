@@ -143,3 +143,36 @@ button{font-family:inherit}
  .contact-content h2{font-size:68px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* PAGE 4 - ONE VERTICAL PHOTO */
+#page4 .photo-grid.one-photo-page4 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+}
+
+#page4 .one-photo-page4 .photo-slot {
+  width: min(72%, 300px);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto;
+  padding: 9px 9px 25px;
+  background: #fffdf7;
+  box-shadow: 0 12px 28px #30291b16;
+}
+
+#page4 .one-photo-page4 .photo-slot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+
+@media(max-width:650px) {
+  #page4 .one-photo-page4 .photo-slot {
+    width: min(72%, 260px);
+  }
+}
