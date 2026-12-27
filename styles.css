@@ -237,3 +237,257 @@ button{font-family:inherit}
     gap: 10px;
   }
 }
+/* =====================================
+   PAGE TRANSITIONS - GRADUATION WEBSITE
+   ===================================== */
+
+#site {
+  perspective: 1800px;
+  overflow: hidden;
+}
+
+.page {
+  animation: none;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.page.transition-leave {
+  pointer-events: none;
+  z-index: 4;
+}
+
+.page.transition-enter {
+  z-index: 5;
+}
+
+/* 1. CUỘN DỌC: TRANG 2 → 3 VÀ 6 → 7 */
+
+@keyframes scrollPageOutUp {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-65px); }
+}
+
+@keyframes scrollPageInUp {
+  from { opacity: 0; transform: translateY(65px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scrollPageOutDown {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(65px); }
+}
+
+@keyframes scrollPageInDown {
+  from { opacity: 0; transform: translateY(-65px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page.scroll-out-up {
+  animation: scrollPageOutUp .65s ease both;
+}
+
+.page.scroll-in-up {
+  animation: scrollPageInUp .65s ease both;
+}
+
+.page.scroll-out-down {
+  animation: scrollPageOutDown .65s ease both;
+}
+
+.page.scroll-in-down {
+  animation: scrollPageInDown .65s ease both;
+}
+
+/* 2. MỞ CUỐN SỔ: TRANG 3 → 4 */
+
+@keyframes bookClose {
+  from {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: rotateY(-85deg);
+    opacity: .25;
+  }
+}
+
+@keyframes bookOpen {
+  from {
+    transform: rotateY(85deg);
+    opacity: .25;
+  }
+  to {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+}
+
+.page.book-out {
+  transform-origin: left center;
+  animation: bookClose .85s cubic-bezier(.65,0,.35,1) both;
+}
+
+.page.book-in {
+  transform-origin: left center;
+  animation: bookOpen .85s cubic-bezier(.65,0,.35,1) both;
+}
+
+@keyframes bookCloseReverse {
+  from {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: rotateY(85deg);
+    opacity: .25;
+  }
+}
+
+@keyframes bookOpenReverse {
+  from {
+    transform: rotateY(-85deg);
+    opacity: .25;
+  }
+  to {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+}
+
+.page.book-out-reverse {
+  transform-origin: right center;
+  animation: bookCloseReverse .85s cubic-bezier(.65,0,.35,1) both;
+}
+
+.page.book-in-reverse {
+  transform-origin: right center;
+  animation: bookOpenReverse .85s cubic-bezier(.65,0,.35,1) both;
+}
+
+/* 3. LẬT ALBUM: TRANG 4 → 5 → 6 */
+
+@keyframes albumFlipOut {
+  from {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: rotateY(-90deg);
+    opacity: .35;
+  }
+}
+
+@keyframes albumFlipIn {
+  from {
+    transform: rotateY(90deg);
+    opacity: .35;
+  }
+  to {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+}
+
+.page.album-flip-out {
+  transform-origin: left center;
+  animation: albumFlipOut .8s cubic-bezier(.7,0,.3,1) both;
+}
+
+.page.album-flip-in {
+  transform-origin: left center;
+  animation: albumFlipIn .8s cubic-bezier(.7,0,.3,1) both;
+}
+
+@keyframes albumFlipOutReverse {
+  from {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: rotateY(90deg);
+    opacity: .35;
+  }
+}
+
+@keyframes albumFlipInReverse {
+  from {
+    transform: rotateY(-90deg);
+    opacity: .35;
+  }
+  to {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+}
+
+.page.album-flip-out-reverse {
+  transform-origin: right center;
+  animation: albumFlipOutReverse .8s cubic-bezier(.7,0,.3,1) both;
+}
+
+.page.album-flip-in-reverse {
+  transform-origin: right center;
+  animation: albumFlipInReverse .8s cubic-bezier(.7,0,.3,1) both;
+}
+
+/* 4. HIỆU ỨNG MỜ NHẸ CHO CÁC CHUYỂN TRANG CÒN LẠI */
+
+@keyframes softPageOut {
+  to {
+    opacity: 0;
+    transform: scale(.985);
+  }
+}
+
+@keyframes softPageIn {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.page.soft-out {
+  animation: softPageOut .45s ease both;
+}
+
+.page.soft-in {
+  animation: softPageIn .45s ease both;
+}
+
+/* Nút mở album */
+
+#page3 .primary-button {
+  transition: background .25s ease, transform .25s ease;
+}
+
+#page3 .primary-button:hover {
+  background: #d8cbb7;
+  transform: translateY(-2px);
+}
+
+/* Tương thích điện thoại và giảm chuyển động */
+
+@media(max-width:650px) {
+  .page.book-out,
+  .page.book-in,
+  .page.album-flip-out,
+  .page.album-flip-in,
+  .page.book-out-reverse,
+  .page.book-in-reverse,
+  .page.album-flip-out-reverse,
+  .page.album-flip-in-reverse {
+    animation-duration: .65s;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .page {
+    animation-duration: .01ms !important;
+  }
+}
