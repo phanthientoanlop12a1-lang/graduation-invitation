@@ -157,10 +157,12 @@ document.querySelectorAll("[data-go]").forEach(button => {
 
 
 // ============================================
-// 5. MỞ PHONG BÌ TRANG 1 → 2
+// ============================================
+// 5. MỞ PHONG BÌ TRANG 1 → 2 + PHÁT NHẠC
 // ============================================
 
 const openLetter = document.getElementById("openLetter");
+const bgMusic = document.getElementById("bgMusic");
 
 if (openLetter) {
   openLetter.addEventListener("click", function () {
@@ -168,6 +170,15 @@ if (openLetter) {
       this.classList.contains("opening") ||
       isTransitioning
     ) return;
+
+    // Phát nhạc khi khách nhấn mở thư
+    if (bgMusic) {
+      bgMusic.volume = 0.35;
+
+      bgMusic.play().catch(error => {
+        console.log("Lỗi phát nhạc:", error);
+      });
+    }
 
     this.classList.add("opening");
     document.body.classList.add("curtain-open");
@@ -180,7 +191,6 @@ if (openLetter) {
     }, 1150);
   });
 }
-
 
 // ============================================
 // 6. CUỘN DỌC Ở TRANG 2 VÀ TRANG 6
